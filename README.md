@@ -23,7 +23,7 @@ Proyecto individual del Corte 3 – B192 Programación en Java – Unidades Tecn
 |---|---|
 | `src/` | Código fuente del proyecto (paquete `uts.edu.java.eldesvare`) |
 | `pom.xml` | Dependencias de Maven |
-| `base-de-datos/eldesvare.sql` | Script que crea la base de datos `eldesvare` con datos de ejemplo |
+| `eldesvare.sql` | Script que crea la base de datos `eldesvare` con datos de ejemplo |
 | `documentos/` | Informe del proyecto e investigación de Spring Security |
 | `documentos/informe-inicial/` | Informe inicial (Corte 3, primera entrega) |
 
