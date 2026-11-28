@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{menu :: cabecera('Grupos de usuarios')}"></head>
+<body>
+    <div th:replace="~{menu :: menu}"></div>
+
+    <div class="container mt-4">
+        <h2>Grupos de usuarios</h2>
+        <div th:if="${mensaje}" th:classappend="'alert-' + ${tipoMensaje}" class="alert" th:text="${mensaje}"></div>
+        <a th:href="@{/views/grupos/new}" class="btn btn-success mb-3">Nuevo grupo</a>
+        <table class="table table-striped table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>Id</th>
+                    <th>Nombre</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="g : ${listaGrupos}">
+                    <td th:text="${g.idTipoUsuario}"></td>
+                    <td th:text="${g.nombre}"></td>
+                    <td th:if="${g.nombre == 'Administrador' or g.nombre == 'Vendedor'}">
+                        <span class="text-muted">Grupo del sistema</span>
+                    </td>
+                    <td th:unless="${g.nombre == 'Administrador' or g.nombre == 'Vendedor'}">
+                        <a th:href="@{/views/grupos/edit/{id}(id=${g.idTipoUsuario})}" class="btn btn-primary btn-sm">Editar</a>
+                        <form th:action="@{/views/grupos/delete/{id}(id=${g.idTipoUsuario})}" method="post" class="d-inline"
+                              onsubmit="return confirm('¿Seguro que desea eliminar este grupo?');">
+                            <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

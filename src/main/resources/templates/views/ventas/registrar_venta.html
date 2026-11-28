@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{menu :: cabecera('Registrar venta')}"></head>
+<body>
+    <div th:replace="~{menu :: menu}"></div>
+
+    <div class="container mt-4">
+        <h2>Registrar venta</h2>
+        <div th:if="${mensaje}" th:classappend="'alert-' + ${tipoMensaje}" class="alert" th:text="${mensaje}"></div>
+        <div id="avisoJs" class="alert alert-warning d-none"></div>
+
+        <form id="formVenta" th:action="@{/views/ventas/registrar/save}" th:object="${ventaForm}" method="post">
+
+            <div class="mb-3">
+                <label class="form-label">Cliente</label>
+                <select th:field="*{cedulaCliente}" class="form-select" required>
+                    <option value="">-- Seleccione --</option>
+                    <option th:each="c : ${listaClientes}" th:value="${c.cedula}"
+                            th:text="${c.cedula} + ' - ' + ${c.nombreCompleto}"></option>
+                </select>
+            </div>
+
+            <!-- Selector de producto: no lleva name, así que no se envía; solo sirve para agregar filas -->
+            <div class="row g-2 mb-3">
+                <div class="col-md-7">
+                    <label class="form-label">Producto</label>
+                    <select id="selProducto" class="form-select">
+                        <option value="">-- Seleccione --</option>
+                        <option th:each="p : ${listaProductos}" th:value="${p.codigo}"
+                                th:disabled="${p.stock <= 0}"
+                                th:attr="data-nombre=${p.nombre}, data-precio=${p.precioVenta}, data-iva=${p.iva}, data-stock=${p.stock}"
+                                th:text="${p.nombre} + ' - $' + ${p.precioVenta} + ' (stock: ' + ${p.stock} + ')'"></option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Cantidad</label>
+                    <input type="number" id="txtCantidad" class="form-control" min="1" value="1">
+                </div>
+                <div class="col-md-3 d-flex align-items-end">
+                    <button type="button" id="btnAgregar" class="btn btn-primary w-100">Agregar</button>
+                </div>
+            </div>
+
+            <table class="table table-striped table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Precio</th>
+                        <th>IVA</th>
+                        <th>Valor</th>
+                        <th>Valor IVA</th>
+                        <th>Total</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="cuerpoLineas"></tbody>
+                <tfoot>
+                    <tr>
+                        <th colspan="4" class="text-end">Totales</th>
+                        <th id="totalValor">0</th>
+                        <th id="totalIva">0</th>
+                        <th id="totalVenta">0</th>
+                        <th></th>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <!-- Aquí el JavaScript escribe los campos ocultos lineas[0].codigoProducto, etc. -->
+            <div id="camposOcultos"></div>
+
+            <!-- Si el servidor devuelve un error, aquí llegan las filas para volver a dibujarlas -->
+            <div id="lineasIniciales" class="d-none">
+                <span th:each="l : ${ventaForm.lineas}"
+                      th:attr="data-codigo=${l.codigoProducto}, data-cantidad=${l.cantidad}"></span>
+            </div>
+
+            <button type="submit" class="btn btn-success">Guardar venta</button>
+        </form>
+    </div>
+
+    <script th:inline="none">
+        // Cada elemento: {codigo, nombre, precio, iva, cantidad}
+        const lineas = [];
+
+        const selProducto = document.getElementById('selProducto');
+        const txtCantidad = document.getElementById('txtCantidad');
+        const cuerpo = document.getElementById('cuerpoLineas');
+        const ocultos = document.getElementById('camposOcultos');
+        const aviso = document.getElementById('avisoJs');
+
+        function formato(numero) {
+            return numero.toLocaleString('es-CO', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+        }
+
+        function redondear(numero) {
+            return Math.round(numero * 100) / 100;
+        }
+
+        function mostrarAviso(texto) {
+            aviso.textContent = texto;
+            aviso.classList.remove('d-none');
+        }
+
+        function ocultarAviso() {
+            aviso.classList.add('d-none');
+        }
+
+        // Agrega un producto a la lista (o suma la cantidad si ya estaba)
+        function agregarLinea(codigo, cantidad) {
+            const opcion = selProducto.querySelector('option[value="' + codigo + '"]');
+            if (!opcion) {
+                return;
+            }
+            const stock = parseInt(opcion.dataset.stock);
+            const existente = lineas.find(function (l) { return l.codigo === codigo; });
+            const yaAgregado = existente ? existente.cantidad : 0;
+
+            if (yaAgregado + cantidad > stock) {
+                mostrarAviso('Stock insuficiente de ' + opcion.dataset.nombre + ' (disponible: ' + stock + ').');
+                return;
+            }
+            if (existente) {
+                existente.cantidad += cantidad;
+            } else {
+                lineas.push({
+                    codigo: codigo,
+                    nombre: opcion.dataset.nombre,
+                    precio: parseFloat(opcion.dataset.precio),
+                    iva: parseFloat(opcion.dataset.iva),
+                    cantidad: cantidad
+                });
+            }
+            ocultarAviso();
+            dibujar();
+        }
+
+        // Vuelve a dibujar la tabla, los totales y los campos ocultos
+        function dibujar() {
+            cuerpo.innerHTML = '';
+            ocultos.innerHTML = '';
+            let totalValor = 0;
+            let totalIva = 0;
+
+            lineas.forEach(function (l, i) {
+                const valor = redondear(l.precio * l.cantidad);
+                const iva = redondear(valor * l.iva / 100);
+                totalValor += valor;
+                totalIva += iva;
+
+                const fila = document.createElement('tr');
+                fila.innerHTML = '<td></td>'
+                    + '<td>' + l.cantidad + '</td>'
+                    + '<td>' + formato(l.precio) + '</td>'
+                    + '<td>' + l.iva + '%</td>'
+                    + '<td>' + formato(valor) + '</td>'
+                    + '<td>' + formato(iva) + '</td>'
+                    + '<td>' + formato(valor + iva) + '</td>'
+                    + '<td><button type="button" class="btn btn-danger btn-sm">Quitar</button></td>';
+                fila.cells[0].textContent = l.nombre;
+                fila.querySelector('button').addEventListener('click', function () {
+                    lineas.splice(i, 1);
+                    dibujar();
+                });
+                cuerpo.appendChild(fila);
+
+                ocultos.innerHTML += '<input type="hidden" name="lineas[' + i + '].codigoProducto" value="' + l.codigo + '">'
+                    + '<input type="hidden" name="lineas[' + i + '].cantidad" value="' + l.cantidad + '">';
+            });
+
+            document.getElementById('totalValor').textContent = formato(totalValor);
+            document.getElementById('totalIva').textContent = formato(totalIva);
+            document.getElementById('totalVenta').textContent = formato(totalValor + totalIva);
+        }
+
+        document.getElementById('btnAgregar').addEventListener('click', function () {
+            const codigo = parseInt(selProducto.value);
+            const cantidad = parseInt(txtCantidad.value);
+            if (isNaN(codigo)) {
+                mostrarAviso('Seleccione un producto.');
+                return;
+            }
+            if (isNaN(cantidad) || cantidad < 1) {
+                mostrarAviso('La cantidad debe ser al menos 1.');
+                return;
+            }
+            agregarLinea(codigo, cantidad);
+            txtCantidad.value = 1;
+            selProducto.value = '';
+        });
+
+        document.getElementById('formVenta').addEventListener('submit', function (evento) {
+            if (lineas.length === 0) {
+                evento.preventDefault();
+                mostrarAviso('Agregue al menos un producto a la venta.');
+            }
+        });
+
+        // Si el servidor devolvió el formulario con un error, se recuperan las filas
+        document.querySelectorAll('#lineasIniciales span').forEach(function (s) {
+            agregarLinea(parseInt(s.dataset.codigo), parseInt(s.dataset.cantidad));
+        });
+    </script>
+</body>
+</html>

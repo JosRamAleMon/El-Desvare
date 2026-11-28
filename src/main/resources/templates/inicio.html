@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{menu :: cabecera('Inicio')}"></head>
+<body>
+    <div th:replace="~{menu :: menu}"></div>
+
+    <div class="container mt-4">
+        <h2>Bienvenido a El Desvare</h2>
+        <p>Hola, <strong th:text="${usuarioActual.nombreUsuario}"></strong>.
+           Selecciona una opción del menú.</p>
+    </div>
+</body>
+</html>

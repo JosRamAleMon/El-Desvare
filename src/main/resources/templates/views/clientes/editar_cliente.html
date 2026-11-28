@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{menu :: cabecera('Editar cliente')}"></head>
+<body>
+    <div th:replace="~{menu :: menu}"></div>
+
+    <div class="container mt-4">
+        <h2>Editar cliente</h2>
+        <form th:action="@{/views/clientes/update}" th:object="${cliente}" method="post">
+            <div class="mb-3">
+                <label class="form-label">Cédula</label>
+                <input type="number" th:field="*{cedula}" class="form-control" readonly>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Nombre completo</label>
+                <input type="text" th:field="*{nombreCompleto}" class="form-control" maxlength="80" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Correo</label>
+                <input type="email" th:field="*{correo}" class="form-control" maxlength="100">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Dirección</label>
+                <input type="text" th:field="*{direccion}" class="form-control" maxlength="100">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Teléfono</label>
+                <input type="text" th:field="*{telefono}" class="form-control" maxlength="17">
+            </div>
+            <button type="submit" class="btn btn-primary">Actualizar cliente</button>
+            <a th:href="@{/views/clientes}" class="btn btn-secondary">Volver a la lista</a>
+        </form>
+    </div>
+</body>
+</html>

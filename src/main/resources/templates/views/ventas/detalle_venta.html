@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{menu :: cabecera('Detalle de venta')}"></head>
+<body>
+    <div th:replace="~{menu :: menu}"></div>
+
+    <div class="container mt-4">
+        <h2>Detalle de la venta N.º <span th:text="${venta.id}"></span></h2>
+
+        <table class="table table-bordered w-50">
+            <tr><th>Fecha</th><td th:text="${venta.fecha}"></td></tr>
+            <tr><th>Cliente</th>
+                <td th:text="${venta.cliente.cedula} + ' - ' + ${venta.cliente.nombreCompleto}"></td></tr>
+            <tr><th>Vendedor</th><td th:text="${venta.usuario.nombreUsuario}"></td></tr>
+        </table>
+
+        <table class="table table-striped table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>Producto</th>
+                    <th>Cantidad</th>
+                    <th>Valor</th>
+                    <th>Valor IVA</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="d : ${listaDetalle}">
+                    <td th:text="${d.producto.nombre}"></td>
+                    <td th:text="${d.cantidad}"></td>
+                    <td th:text="${#numbers.formatDecimal(d.valorVenta, 1, 'POINT', 2, 'COMMA')}"></td>
+                    <td th:text="${#numbers.formatDecimal(d.valorIva, 1, 'POINT', 2, 'COMMA')}"></td>
+                    <td th:text="${#numbers.formatDecimal(d.valorTotal, 1, 'POINT', 2, 'COMMA')}"></td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th colspan="2" class="text-end">Totales</th>
+                    <th th:text="${#numbers.formatDecimal(venta.valorVenta, 1, 'POINT', 2, 'COMMA')}"></th>
+                    <th th:text="${#numbers.formatDecimal(venta.ivaVenta, 1, 'POINT', 2, 'COMMA')}"></th>
+                    <th th:text="${#numbers.formatDecimal(venta.totalVenta, 1, 'POINT', 2, 'COMMA')}"></th>
+                </tr>
+            </tfoot>
+        </table>
+
+        <a th:href="@{/views/ventas}" class="btn btn-secondary">Volver a la lista</a>
+    </div>
+</body>
+</html>

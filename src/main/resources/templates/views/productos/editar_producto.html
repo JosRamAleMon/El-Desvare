@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{menu :: cabecera('Editar producto')}"></head>
+<body>
+    <div th:replace="~{menu :: menu}"></div>
+
+    <div class="container mt-4">
+        <h2>Editar producto</h2>
+        <form th:action="@{/views/productos/update}" th:object="${producto}" method="post">
+            <div class="mb-3">
+                <label class="form-label">Código</label>
+                <input type="number" th:field="*{codigo}" class="form-control" readonly>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Nombre</label>
+                <input type="text" th:field="*{nombre}" class="form-control" maxlength="100" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Categoría</label>
+                <select th:field="*{categoria.idCategoria}" class="form-select" required>
+                    <option value="">-- Seleccione --</option>
+                    <option th:each="c : ${listaCategorias}" th:value="${c.idCategoria}" th:text="${c.nombre}"></option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Proveedor</label>
+                <select th:field="*{proveedor.nit}" class="form-select" required>
+                    <option value="">-- Seleccione --</option>
+                    <option th:each="p : ${listaProveedores}" th:value="${p.nit}" th:text="${p.nombre}"></option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Precio de compra</label>
+                <input type="number" th:field="*{precioCompra}" class="form-control" min="0" step="any" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">IVA (%)</label>
+                <input type="number" th:field="*{iva}" class="form-control" min="0" max="100" step="any" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Precio de venta (sin IVA)</label>
+                <input type="number" th:field="*{precioVenta}" class="form-control" min="0" step="any" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Stock</label>
+                <input type="number" th:field="*{stock}" class="form-control" min="0" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Actualizar producto</button>
+            <a th:href="@{/views/productos}" class="btn btn-secondary">Volver a la lista</a>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{menu :: cabecera('Cambiar clave')}"></head>
+<body>
+    <div th:replace="~{menu :: menu}"></div>
+
+    <div class="container mt-4" style="max-width: 500px;">
+        <h2>Cambiar clave</h2>
+        <div th:if="${mensaje}" th:classappend="'alert-' + ${tipoMensaje}" class="alert" th:text="${mensaje}"></div>
+
+        <form th:action="@{/views/clave/save}" th:object="${cambioClave}" method="post">
+            <div class="mb-3">
+                <label class="form-label">Clave actual</label>
+                <input type="password" th:field="*{claveActual}" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Clave nueva (mínimo 6 caracteres)</label>
+                <input type="password" th:field="*{claveNueva}" class="form-control" minlength="6" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Confirmar clave nueva</label>
+                <input type="password" th:field="*{claveConfirmar}" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Cambiar clave</button>
+            <a th:href="@{/}" class="btn btn-secondary">Volver al inicio</a>
+        </form>
+    </div>
+</body>
+</html>

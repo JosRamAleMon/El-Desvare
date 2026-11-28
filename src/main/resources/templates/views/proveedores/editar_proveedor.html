@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{menu :: cabecera('Editar proveedor')}"></head>
+<body>
+    <div th:replace="~{menu :: menu}"></div>
+
+    <div class="container mt-4">
+        <h2>Editar proveedor</h2>
+        <form th:action="@{/views/proveedores/update}" th:object="${proveedor}" method="post">
+            <div class="mb-3">
+                <label class="form-label">NIT</label>
+                <input type="number" th:field="*{nit}" class="form-control" readonly>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Nombre</label>
+                <input type="text" th:field="*{nombre}" class="form-control" maxlength="100" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Ciudad</label>
+                <input type="text" th:field="*{ciudad}" class="form-control" maxlength="60">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Dirección</label>
+                <input type="text" th:field="*{direccion}" class="form-control" maxlength="100">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Teléfono</label>
+                <input type="text" th:field="*{telefono}" class="form-control" maxlength="17">
+            </div>
+            <button type="submit" class="btn btn-primary">Actualizar proveedor</button>
+            <a th:href="@{/views/proveedores}" class="btn btn-secondary">Volver a la lista</a>
+        </form>
+    </div>
+</body>
+</html>

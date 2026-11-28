@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="cabecera(titulo)">
+    <meta charset="UTF-8">
+    <title th:text="${titulo} + ' - El Desvare'">El Desvare</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+<div th:fragment="menu">
+
+    <!-- Encabezado fijo: logo (texto), usuario y fecha/hora -->
+    <div class="bg-dark text-white py-2">
+        <div class="container d-flex justify-content-between align-items-center">
+            <span class="fs-3 fw-bold">El Desvare</span>
+            <span class="text-end small" th:if="${usuarioActual != null}">
+    		<span th:text="${usuarioActual.nombreUsuario}"></span>
+    			(<span th:text="${usuarioActual.tipoUsuario.nombre}"></span>)<br>
+    			<span th:text="${fechaHora}"></span> |
+    			<a th:href="@{/views/clave}" class="link-light">Cambiar clave</a>
+			</span>
+        </div>
+    </div>
+
+    <!-- Menú del Administrador -->
+    <nav th:if="${esAdmin}" class="navbar navbar-expand navbar-dark bg-secondary">
+        <div class="container">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" th:href="@{/}">Inicio</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Mantenimiento</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" th:href="@{/views/clientes}">Clientes</a></li>
+                        <li><a class="dropdown-item" th:href="@{/views/proveedores}">Proveedores</a></li>
+                        <li><a class="dropdown-item" th:href="@{/views/categorias}">Categorías</a></li>
+                        <li><a class="dropdown-item" th:href="@{/views/productos}">Productos</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Reportes</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" th:href="@{/views/ventas}">Consultar ventas</a></li>
+                        <li><a class="dropdown-item" th:href="@{/views/reportes}">Reportes en PDF</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Configuración</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" th:href="@{/views/usuarios}">Usuarios</a></li>
+                        <li><a class="dropdown-item" th:href="@{/views/grupos}">Grupos de usuarios</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <form th:action="@{/logout}" method="post" class="d-flex">
+                <button type="submit" class="btn btn-outline-light btn-sm">Salir</button>
+            </form>
+        </div>
+    </nav>
+
+    <!-- Menú del Vendedor -->
+    <nav th:unless="${esAdmin}" class="navbar navbar-expand navbar-dark bg-secondary">
+        <div class="container">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" th:href="@{/}">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/views/clientes}">Clientes</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/views/ventas/registrar}">Registrar venta</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/views/ventas}">Consultar ventas</a></li>
+            </ul>
+            <form th:action="@{/logout}" method="post" class="d-flex">
+                <button type="submit" class="btn btn-outline-light btn-sm">Salir</button>
+            </form>
+        </div>
+    </nav>
+
+</div>
+</body>
+</html>

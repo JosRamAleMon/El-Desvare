@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{menu :: cabecera('Reportes')}"></head>
+<body>
+    <div th:replace="~{menu :: menu}"></div>
+
+    <div class="container mt-4">
+        <h2>Reportes en PDF</h2>
+        <p>Cada reporte se abre en una pestaña nueva y se puede guardar o imprimir desde el navegador.</p>
+        <table class="table table-striped table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>Reporte</th>
+                    <th>Descripción</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Clientes</td>
+                    <td>Listado de clientes con sus datos de contacto.</td>
+                    <td><a th:href="@{/views/reportes/clientes}" target="_blank" class="btn btn-primary btn-sm">Ver PDF</a></td>
+                </tr>
+                <tr>
+                    <td>Proveedores</td>
+                    <td>Listado de proveedores con ciudad, dirección y teléfono.</td>
+                    <td><a th:href="@{/views/reportes/proveedores}" target="_blank" class="btn btn-primary btn-sm">Ver PDF</a></td>
+                </tr>
+                <tr>
+                    <td>Productos</td>
+                    <td>Productos con su categoría, proveedor, precios, stock y valor del inventario.</td>
+                    <td><a th:href="@{/views/reportes/productos}" target="_blank" class="btn btn-primary btn-sm">Ver PDF</a></td>
+                </tr>
+                <tr>
+                    <td>Stock bajo</td>
+                    <td>Productos con 30 unidades o menos, para reponer.</td>
+                    <td><a th:href="@{/views/reportes/stockbajo}" target="_blank" class="btn btn-primary btn-sm">Ver PDF</a></td>
+                </tr>
+                <tr>
+                    <td>Ventas detalladas</td>
+                    <td>Todas las ventas con su cliente, vendedor y productos vendidos.</td>
+                    <td><a th:href="@{/views/reportes/ventas}" target="_blank" class="btn btn-primary btn-sm">Ver PDF</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

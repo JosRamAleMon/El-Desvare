@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{menu :: cabecera('Grupo de usuarios')}"></head>
+<body>
+    <div th:replace="~{menu :: menu}"></div>
+
+    <div class="container mt-4">
+        <h2 th:text="${grupo.idTipoUsuario == null} ? 'Nuevo grupo' : 'Editar grupo'"></h2>
+        <form th:action="@{/views/grupos/save}" th:object="${grupo}" method="post">
+            <input type="hidden" th:field="*{idTipoUsuario}">
+            <div class="mb-3">
+                <label class="form-label">Nombre</label>
+                <input type="text" th:field="*{nombre}" class="form-control" maxlength="30" required>
+            </div>
+            <button type="submit" class="btn btn-success">Guardar</button>
+            <a th:href="@{/views/grupos}" class="btn btn-secondary">Volver a la lista</a>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{menu :: cabecera('Nuevo usuario')}"></head>
+<body>
+    <div th:replace="~{menu :: menu}"></div>
+
+    <div class="container mt-4">
+        <h2>Nuevo usuario</h2>
+        <div th:if="${mensaje}" th:classappend="'alert-' + ${tipoMensaje}" class="alert" th:text="${mensaje}"></div>
+        <form th:action="@{/views/usuarios/save}" th:object="${usuario}" method="post">
+            <div class="mb-3">
+                <label class="form-label">Nombre de usuario</label>
+                <input type="text" th:field="*{nombreUsuario}" class="form-control" maxlength="50" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Correo</label>
+                <input type="email" th:field="*{correo}" class="form-control" maxlength="100">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Clave (mínimo 6 caracteres)</label>
+                <input type="password" th:field="*{clave}" class="form-control" minlength="6"
+                       autocomplete="new-password" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Grupo</label>
+                <select th:field="*{tipoUsuario.idTipoUsuario}" class="form-select" required>
+                    <option value="">-- Seleccione --</option>
+                    <option th:each="g : ${listaGrupos}" th:value="${g.idTipoUsuario}" th:text="${g.nombre}"></option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-success">Guardar</button>
+            <a th:href="@{/views/usuarios}" class="btn btn-secondary">Volver a la lista</a>
+        </form>
+    </div>
+</body>
+</html>
