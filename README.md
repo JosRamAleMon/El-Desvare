@@ -31,8 +31,8 @@ Proyecto individual del Corte 3 – B192 Programación en Java – Unidades Tecn
 
 1. **Crear la base de datos.** Abrir `base-de-datos/eldesvare.sql` en HeidiSQL y ejecutarlo completo. El script borra y vuelve a crear la base `eldesvare`.
 2. **Configurar la conexión.** En `src/main/resources/application.properties`, revisar que el usuario y la contraseña de MariaDB sean los de tu equipo.
-3. **Importar el proyecto** en Spring Tools: *File → Import → Maven → Existing Maven Projects*.
-4. **Ejecutar:** clic derecho en el proyecto → *Run As → Spring Boot App*.
+3. **Importar el proyecto** en Spring Tools, como Maven.
+4. **Ejecutar:** como Spring Boot App.
 5. **Abrir** `http://localhost:8080` en el navegador.
 
 ## Usuarios de prueba
@@ -67,13 +67,13 @@ Proyecto individual del Corte 3 – B192 Programación en Java – Unidades Tecn
 
 - Cédulas, NIT y códigos de producto son números enteros (máximo 2.147.483.647).
 - Los grupos nuevos solo tienen acceso básico; Administrador y Vendedor están protegidos y no se pueden modificar ni eliminar.
-- El stock se valida al guardar la venta, no se reserva antes.
 - Un registro con datos relacionados (por ejemplo, un cliente con ventas) no se puede eliminar.
+- El error anterior se debe ya que se asume que la venta sigue en curso. Se podría solucionar al añadir una forma en la que se pueda modificar a la venta como completada o cancelada y así eliminarla apropiadamente. Lamentablemente, no esta configurada esa opción todavia.
 
 ## Documentos
 
-- Informe del proyecto: `documentos/Informe_El_Desvare_Corte3.docx`
-- Investigación Spring Security: `documentos/Investigacion_Spring_Security.docx`
+- Informe del proyecto: `documentos/Informe_El_Desvare_Corte3.pdf`
+- Investigación Spring Security: `documentos/Investigacion_Spring_Security.pdf`
 - Informe inicial: `documentos/informe-inicial/`
 
 Repositorio: https://github.com/JosRamAleMon/El-Desvare
